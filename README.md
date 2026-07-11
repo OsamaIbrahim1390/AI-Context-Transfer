@@ -1,5 +1,7 @@
 # AI Context Transfer
 
+![AI Context Transfer](assets/banner.jpg)
+
 A tiny Chrome extension that exports your current chat (Claude.ai, ChatGPT, or Gemini) as a Markdown or CSV file — so when you hit a usage limit, you can hand the file to a new chat and keep going instead of waiting out the reset.
 
 ## Install (unpacked)
@@ -57,7 +59,8 @@ popup/popup.html        Popup UI
 popup/popup.css         Popup styling
 popup/popup.js          Format builders (Markdown/CSV), export/copy/manual logic
 scripts/extract.js      Injected on click; reads the page DOM into {role, content} messages
-icons/                  Toolbar icon (16/48/128 px)
+icons/                  Toolbar icon (16/48/128 px) — the only images Chrome actually loads
+assets/                 README banner and other marketing images (not used by the extension itself)
 ```
 
 ## Permissions
