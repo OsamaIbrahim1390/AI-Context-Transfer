@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Context Transfer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" class="logo" />
+    <div>
+      <h1>AI Context Transfer</h1>
+      <p class="tagline">Carry your chat into a new session</p>
+    </div>
+  </header>
+
+  <section id="status" class="status">
+    <span id="statusDot" class="dot"></span>
+    <span id="statusText">Checking this page…</span>
+  </section>
+
+  <section class="panel">
+    <div class="format-toggle" role="group" aria-label="Export format">
+      <button id="fmtMd" class="fmt active" data-format="md">Markdown</button>
+      <button id="fmtCsv" class="fmt" data-format="csv">CSV</button>
+    </div>
+    <button id="exportBtn" class="primary">Export &amp; Download</button>
+    <button id="copyBtn" class="secondary">Copy to Clipboard</button>
+  </section>
+
+  <section class="panel manual">
+    <p class="hint">Auto-detect missed something, or you're on an unsupported site? Select the conversation text on the page, then:</p>
+    <button id="manualBtn" class="secondary">Export Selected Text</button>
+  </section>
+
+  <footer>
+    <div id="progressWrap" class="progress-wrap" hidden>
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+    <p id="resultMsg" class="result"></p>
+    <p class="note">Runs only when you click a button. To capture the full conversation, the page will auto-scroll to load older messages — this can take a few seconds on long chats, so keep the popup open until it finishes. Nothing leaves your machine — files are generated and saved locally.</p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
