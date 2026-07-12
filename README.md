@@ -19,6 +19,12 @@ A tiny Chrome extension that exports your current chat (Claude.ai, ChatGPT, or G
 4. Click **Export & Download** to save a file, or **Copy to Clipboard** to paste it directly.
 5. Start a new chat and either attach the downloaded file or paste the copied text as your first message. The export includes a short recap at the top plus the full transcript, so the new chat has everything it needs to continue.
 
+### Why there's no "AI summary" option
+
+Shrinking the export with an LLM-generated summary sounds appealing, but doing it well needs an actual API call — and Claude Pro / ChatGPT Plus subscriptions don't grant API access (they authenticate you to the chat web app via a session cookie, not to the developer API). Requiring a separate, pay-per-token API key would lock this feature out for almost everyone, and scripting your logged-in chat session to fake a summarization call risks tripping the site's abuse detection — not something this extension will do.
+
+Instead, every export's Context Recap already tells the new chat to *read the transcript and digest it silently* rather than repeat it back — so the new session orients itself using its own (free, already-paid-for) reasoning instead of a separate pre-processing step. The file itself isn't smaller, but the new chat doesn't waste its first reply re-summarizing what it just read.
+
 ### Long conversations
 
 Chat UIs only keep recently-viewed messages in the DOM and lazy-load older ones as you scroll up. Clicking Export nudges every scrollable panel on the page to the top (wheel events too, and clicks any "load earlier/more" control it finds) until the message count stops growing, an explicit "beginning of conversation" marker appears, or up to 90 seconds pass — with a progress bar and a live "N messages so far" counter in the popup. **Keep the popup open** until it reports success.

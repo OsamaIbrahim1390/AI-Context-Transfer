@@ -32,7 +32,7 @@ function buildMarkdown(data) {
   md += `- **Messages:** ${messages.length}\n\n`;
 
   md += `## Context Recap\n\n`;
-  md += `> This conversation is continuing in a new chat session because the previous one hit a usage limit. Read the transcript below and pick up seamlessly from the most recent message — no need to re-explain the task.\n\n`;
+  md += `> This conversation is continuing in a new chat session because the previous one hit a usage limit. Read the full transcript below and digest it internally — don't repeat it back to me. Just reply with a one-line confirmation that you're up to speed, then wait for my next message.\n\n`;
 
   if (hasRoles) {
     const first = messages.find((m) => m.role === 'user');
